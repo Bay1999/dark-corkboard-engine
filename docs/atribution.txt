@@ -1,0 +1,10 @@
+pin_drop: ThumbTack by Nicolas4677 -- https://freesound.org/s/446634/ -- License: Creative Commons 0
+paper_slide: paper slide by pauliperez1999 -- https://freesound.org/s/428744/ -- License: Attribution 3.0
+string_pull: VS_Short Whoosh 5.mp3 by Vilkas_Sound -- https://freesound.org/s/460476/ -- License: Attribution 4.0
+stamp_slam: Thump.mp3 by mpuffenbarger -- https://freesound.org/s/683031/ -- License: Creative Commons 0
+mouse_click: Mouse Click Sound.mp3 by Pixeliota -- https://freesound.org/s/678248/ -- License: Creative Commons 0
+mechanical_click: light_switch10 by funkysandwich -- https://freesound.org/s/870289/ -- License: Creative Commons 0
+low_boom: explosion_documentary_Veiler.wav by Logicogonist -- https://freesound.org/s/203331/ -- License: Creative Commons 0
+ui_popup_dialog: System Sound - Interval - m3 by bnlc -- https://freesound.org/s/789312/ -- License: Creative Commons 0
+phone_muted_buzz: cell phone vibrate glass_loopable.wav by mobaudio -- https://freesound.org/s/384487/ -- License: Creative Commons 0
+clock_tick_loop: Kitchen Wall Clock Ticking 2 by giddster -- https://freesound.org/s/434841/ -- License: Creative Commons 0
