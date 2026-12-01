@@ -5,6 +5,8 @@ import { Easing, interpolate, useCurrentFrame } from "remotion";
 export interface HollywoodVsRealityGateProps {
   /** Frame when the 4 assumed security gates dissolve to reveal the single direct crimson click line. Default: 58 */
   collapseStartFrame?: number;
+  /** Optional per-gate local frame triggers for [DUAL KEYS, CHECKLISTS, CLEARANCES, LAUNCH]. Default: [8, 18, 28, 38] */
+  gateFrames?: [number, number, number, number];
   /** Component width in px. Default: 920 */
   width?: number;
 }
@@ -21,15 +23,10 @@ const GATES = [
  */
 export const HollywoodVsRealityGate: React.FC<HollywoodVsRealityGateProps> = ({
   collapseStartFrame = 58,
+  gateFrames = [8, 18, 28, 38],
   width = 920,
 }) => {
   const frame = useCurrentFrame();
-
-  const gatesDrawProgress = interpolate(frame, [6, Math.max(18, collapseStartFrame - 12)], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
 
   const collapseProgress = interpolate(
     frame,
@@ -129,51 +126,25 @@ export const HollywoodVsRealityGate: React.FC<HollywoodVsRealityGateProps> = ({
           </text>
         </g>
 
-        {/* 4 Heavy Vertical Security Gates (Dissolve on collapseStartFrame) */}
+        {/* 4 Heavy Vertical Security Gates (Draw per gateFrames, dissolve on collapseStartFrame) */}
         <g opacity={gateOpacity}>
           {GATES.map((gate, idx) => {
-            const gateStart = idx * 0.16;
+            const gateStart = gateFrames[idx] ?? idx * 10 + 8;
             const localDraw = interpolate(
-              gatesDrawProgress,
-              [gateStart, Math.min(1, gateStart + 0.45)],
+              frame,
+              [gateStart, gateStart + 18],
               [0, 1],
-              { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.out(Easing.cubic),
+              }
             );
             const gateOutline = `M ${gate.x - 24} 145 L ${gate.x + 24} 145 L ${gate.x + 24} 405 L ${gate.x - 24} 405 Z`;
             const evolvedGate = evolvePath(localDraw, gateOutline);
 
             return (
               <g key={gate.label}>
-                <path
-                  d={gateOutline}
-                  fill="rgba(56, 189, 248, 0.08)"
-                  stroke="#38BDF8"
-                  strokeWidth={2.4}
-                  strokeDasharray={evolvedGate.strokeDasharray}
-                  strokeDashoffset={evolvedGate.strokeDashoffset}
-                />
-                {/* Heavy vertical barrier bars */}
-                <line
-                  x1={gate.x}
-                  y1={160}
-                  x2={gate.x}
-                  y2={390}
-                  stroke="#7DD3FC"
-                  strokeWidth={3}
-                  opacity={localDraw}
-                />
-                {/* Lock emblem at midpoint */}
-                <rect
-                  x={gate.x - 11}
-                  y={266}
-                  width={22}
-                  height={22}
-                  rx={4}
-                  fill="#0B192C"
-                  stroke="#F8FAFC"
-                  strokeWidth={1.8}
-                  opacity={localDraw}
-                />
                 <text
                   x={gate.x}
                   y={128}
@@ -182,10 +153,42 @@ export const HollywoodVsRealityGate: React.FC<HollywoodVsRealityGateProps> = ({
                   fontSize={11.5}
                   fontWeight={800}
                   fontFamily="monospace"
-                  opacity={localDraw}
+                  opacity={0.32 + localDraw * 0.68}
                 >
                   {gate.label}
                 </text>
+                {localDraw > 0 && (
+                  <>
+                    <path
+                      d={gateOutline}
+                      fill="rgba(56, 189, 248, 0.08)"
+                      stroke="#38BDF8"
+                      strokeWidth={2.4}
+                      strokeDasharray={evolvedGate.strokeDasharray}
+                      strokeDashoffset={evolvedGate.strokeDashoffset}
+                    />
+                    <line
+                      x1={gate.x}
+                      y1={160}
+                      x2={gate.x}
+                      y2={390}
+                      stroke="#7DD3FC"
+                      strokeWidth={3}
+                      opacity={localDraw}
+                    />
+                    <rect
+                      x={gate.x - 11}
+                      y={266}
+                      width={22}
+                      height={22}
+                      rx={4}
+                      fill="#0B192C"
+                      stroke="#F8FAFC"
+                      strokeWidth={1.8}
+                      opacity={localDraw}
+                    />
+                  </>
+                )}
               </g>
             );
           })}

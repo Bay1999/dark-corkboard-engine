@@ -45,6 +45,8 @@ export interface StickmanProps {
   showGroundShadow?: boolean;
   /** Scarf flutter speed multiplier. Default: 0.12 */
   scarfSpeed?: number;
+  /** Enable deterministic rhythmic speech mouth & micro-bob animation. Default: true */
+  isSpeaking?: boolean;
 }
 
 interface PoseRig {
@@ -111,6 +113,7 @@ export const Stickman: React.FC<StickmanProps> = ({
   stickerOutline = true,
   showGroundShadow,
   scarfSpeed = 0.12,
+  isSpeaking = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -154,14 +157,20 @@ export const Stickman: React.FC<StickmanProps> = ({
     extrapolateRight: "clamp",
   });
 
+  // Deterministic rhythmic speech cadence with periodic 3-frame closed pauses
+  const speechPause = frame % 28 >= 25;
+  const rawSpeechWave =
+    0.5 + 0.5 * Math.sin(frame * 0.55) * (0.65 + 0.35 * Math.sin(frame * 0.23));
+  const speechLevel = isSpeaking && !speechPause ? rawSpeechWave : 0;
+
   // Deterministic idle breathing & subtle pose motion
   const breathe = Math.sin((frame / fps) * 2.2);
   const breatheY = breathe * 2.2;
   const armSway = breathe * 2.4;
-  const headBob = Math.sin((frame / fps) * 2.2 + 0.5) * 1.6;
+  const headBob = Math.sin((frame / fps) * 2.2 + 0.5) * 1.6 + speechLevel * 1.4;
 
   // Deterministic scarf tail flutter
-  const scarfFlutter = Math.sin(frame * scarfSpeed) * 5.8;
+  const scarfFlutter = Math.sin(frame * scarfSpeed) * 5.8 + speechLevel * 1.8;
   const scarfSkew = Math.cos(frame * scarfSpeed * 0.85) * 3.2;
 
   // Deterministic periodic blink every ~110 frames
@@ -288,6 +297,28 @@ export const Stickman: React.FC<StickmanProps> = ({
 
     // Mouth
     const renderMouth = () => {
+      if (isSpeaking && speechLevel > 0.18) {
+        const isWide = speechLevel >= 0.55;
+        const rx = isWide ? 8 + speechLevel * 2.2 : 8.5;
+        const ry = isWide
+          ? 5.5 + speechLevel * 6.5
+          : 3.2 + speechLevel * 5.2;
+        return (
+          <g id="mouth">
+            <ellipse cx="315" cy="193" rx={rx} ry={ry} fill="#17181A" />
+            {isWide && (
+              <ellipse
+                cx="315"
+                cy={193 + ry * 0.45}
+                rx={rx * 0.58}
+                ry={ry * 0.34}
+                fill="#8E1838"
+              />
+            )}
+          </g>
+        );
+      }
+
       if (expression === "alarmed") {
         return (
           <g id="mouth">
