@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 650" width="500" height="650">
+  <title>YouTube Documentary Stickman Mascot</title>
+
+  
+  <g id="shadow">
+    <ellipse cx="292" cy="576" rx="92" ry="20" fill="#C7D0DB" opacity="0.6" />
+  </g>
+
+  
+  <g id="legs" fill="none" stroke="#17181A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leg-left">
+      <path d="M 292,412 C 275,463 264,517 258,571 L 228,574" />
+    </g>
+    <g id="leg-right">
+      <path d="M 292,412 C 312,460 321,513 324,567 L 356,570" />
+    </g>
+  </g>
+
+  
+  <g id="scarf-tail">
+    
+    <path d="M 254,284 C 228,328 192,338 154,340 C 116,342 88,365 76,401 L 114,426 C 128,390 156,374 194,372 C 236,370 264,340 284,298 Z" fill="#C4254E" />
+    
+    <path d="M 284,298 C 264,340 236,370 194,372 C 177,373 162,376 149,383 C 172,367 198,361 225,351 C 249,341 267,319 277,294 Z" fill="#8E1838" />
+    
+    <path d="M 176,365 C 208,356 238,342 260,309" fill="none" stroke="#17181A" stroke-width="4.5" stroke-linecap="round" />
+    
+    <path d="M 254,284 C 228,328 192,338 154,340 C 116,342 88,365 76,401 L 114,426 C 128,390 156,374 194,372 C 236,370 264,340 284,298 Z" fill="none" stroke="#17181A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="torso">
+    <path d="M 288,284 C 287,328 291,372 292,412" fill="none" stroke="#17181A" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  
+  <g id="arm-left">
+    <path d="M 277,294 C 253,328 242,370 237,412" fill="none" stroke="#17181A" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <g id="glove-left">
+    
+    <path d="M 223,421 C 209,442 210,469 232,473 C 245,475 253,467 254,454 C 265,460 273,449 267,437 C 263,429 256,423 250,419 Z" fill="#CFD6DC" />
+    
+    <path d="M 222,465 C 232,473 247,472 253,460 L 254,454 C 263,458 270,450 266,440 C 264,446 257,448 251,444 C 248,457 237,466 222,465 Z" fill="#9DA7AE" />
+    
+    <path d="M 223,421 C 209,442 210,469 232,473 C 245,475 253,467 254,454 C 265,460 273,449 267,437 C 263,429 256,423 250,419 Z" fill="none" stroke="#17181A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 222,407 C 232,404 244,405 253,410 C 258,413 257,423 250,424 C 240,426 229,425 220,421 C 215,418 216,409 222,407 Z" fill="#9DA7AE" stroke="#17181A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="arm-right">
+    <path d="M 299,294 C 324,326 339,363 348,404" fill="none" stroke="#17181A" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <g id="glove-right">
+    
+    <path d="M 338,414 C 331,419 325,425 322,433 C 317,444 325,454 335,448 C 336,462 346,472 361,468 C 381,462 381,435 365,411 Z" fill="#CFD6DC" />
+    
+    <path d="M 365,411 C 377,433 377,457 360,465 C 350,469 341,465 337,458 C 348,463 362,457 366,443 C 368,433 366,422 361,413 Z" fill="#9DA7AE" />
+    
+    <path d="M 338,414 C 331,419 325,425 322,433 C 317,444 325,454 335,448 C 336,462 346,472 361,468 C 381,462 381,435 365,411 Z" fill="none" stroke="#17181A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 334,404 C 343,398 355,395 364,398 C 370,400 370,410 364,413 C 355,417 344,420 335,417 C 329,415 328,407 334,404 Z" fill="#9DA7AE" stroke="#17181A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="head">
+    
+    <ellipse cx="290" cy="158" rx="95" ry="100" fill="#FFFFFF" />
+    
+    <path d="M 359.87,90.25 A 95.0,100.0 0 0,1 228.92,234.59 A 99.0,104.0 0 0,0 359.87,90.25 Z" fill="#C7D0DB" />
+    
+    <ellipse cx="290" cy="158" rx="95" ry="100" fill="none" stroke="#17181A" stroke-width="8" />
+
+    
+    <g id="eyes" fill="#17181A">
+      <ellipse cx="287" cy="155" rx="7.2" ry="12.5" />
+      <ellipse cx="337" cy="152" rx="6.6" ry="11.8" />
+    </g>
+
+    
+    <g id="eyebrows" fill="#17181A">
+      <path d="M 262,132 C 271,122 285,119 299,123 C 303,124 302,130 297,129 C 285,126 274,128 265,135 C 262,137 259,134 262,132 Z" />
+      <path d="M 322,115 C 332,107 345,109 354,118 C 356,120 353,124 350,122 C 343,116 334,115 326,121 C 322,124 319,118 322,115 Z" />
+    </g>
+
+    
+    <g id="mouth">
+      <path d="M 298,191 Q 315,200 332,186" fill="none" stroke="#17181A" stroke-width="6.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="scarf-collar">
+    
+    <path d="M 230,268 C 221,284 228,299 246,304 C 276,312 308,312 336,302 C 352,296 358,280 349,266 C 324,278 258,278 230,268 Z" fill="#C4254E" />
+    
+    <path d="M 234,293 C 246,303 268,308 293,308 C 321,308 342,299 351,286 C 350,280 347,276 344,275 C 337,290 315,299 289,299 C 266,299 247,296 234,293 Z" fill="#8E1838" />
+    
+    <path d="M 230,268 C 221,284 228,299 246,304 C 276,312 308,312 336,302 C 352,296 358,280 349,266 C 324,278 258,278 230,268 Z" fill="none" stroke="#17181A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <path d="M 224,239 C 214,254 220,273 240,280 C 272,291 312,290 342,278 C 360,270 366,251 355,237 C 336,252 314,260 290,260 C 266,260 242,252 224,239 Z" fill="#C4254E" />
+    
+    <path d="M 231,272 C 247,282 271,288 297,287 C 324,286 346,277 356,262 C 358,255 357,249 354,244 C 345,261 323,274 293,276 C 269,278 247,276 231,272 Z" fill="#8E1838" />
+    
+    <path d="M 312,268 C 327,264 340,257 349,249" fill="none" stroke="#17181A" stroke-width="4.5" stroke-linecap="round" />
+    
+    <path d="M 224,239 C 214,254 220,273 240,280 C 272,291 312,290 342,278 C 360,270 366,251 355,237 C 336,252 314,260 290,260 C 266,260 242,252 224,239 Z" fill="none" stroke="#17181A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
