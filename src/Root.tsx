@@ -5,6 +5,8 @@ import { MAIN_VIDEO_DURATION, MainVideo } from "./MainVideo";
 import { EnginePreview } from "./compositions/EnginePreview";
 import { StickmanTest } from "./compositions/StickmanTest";
 import { BATCH1_DURATION, Batch1 } from "./scenes/Batch1";
+import { BATCH2_DURATION, Batch2 } from "./scenes/Batch2";
+import { BATCH3_DURATION, Batch3 } from "./scenes/Batch3";
 import { ModuleShowcase } from "./scenes/ModuleShowcase";
 
 const Batch1Preview: React.FC = () => {
@@ -12,6 +14,27 @@ const Batch1Preview: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#141210" }}>
       <Audio src={staticFile("audio/voiceover.mp3")} startFrom={0} />
       <Batch1 />
+    </AbsoluteFill>
+  );
+};
+
+const Batch2Preview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#141210" }}>
+      <Audio src={staticFile("audio/voiceover.mp3")} startFrom={BATCH1_DURATION} />
+      <Batch2 />
+    </AbsoluteFill>
+  );
+};
+
+const Batch3Preview: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#141210" }}>
+      <Audio
+        src={staticFile("audio/voiceover.mp3")}
+        startFrom={BATCH1_DURATION + BATCH2_DURATION}
+      />
+      <Batch3 />
     </AbsoluteFill>
   );
 };
@@ -31,6 +54,22 @@ export const RemotionRoot: React.FC = () => {
         id="Batch1Preview"
         component={Batch1Preview}
         durationInFrames={BATCH1_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Batch2Preview"
+        component={Batch2Preview}
+        durationInFrames={BATCH2_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Batch3Preview"
+        component={Batch3Preview}
+        durationInFrames={BATCH3_DURATION}
         fps={30}
         width={1920}
         height={1080}

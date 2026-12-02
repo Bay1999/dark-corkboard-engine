@@ -12,6 +12,8 @@ export interface GenericConfirmPopupProps {
   showDrillCounter?: boolean;
   /** Show `08:07 AM — LIVE SENT` tag after finalClickFrame. Default: true */
   showSentStamp?: boolean;
+  /** Optional opacity (0..1) for an amber highlight ring around the [ Yes ] and [ No ] button row. Default: 0 */
+  highlightButtonsOpacity?: number;
   /** Component width in px. Default: 560 */
   width?: number;
 }
@@ -27,6 +29,7 @@ export const GenericConfirmPopup: React.FC<GenericConfirmPopupProps> = ({
   finalClickFrame = 105,
   showDrillCounter = true,
   showSentStamp = true,
+  highlightButtonsOpacity = 0,
   width = 560,
 }) => {
   const frame = useCurrentFrame();
@@ -186,12 +189,26 @@ export const GenericConfirmPopup: React.FC<GenericConfirmPopupProps> = ({
           {/* Two Plain Beveled Buttons */}
           <div
             style={{
-              display: "flex",
+              display: "inline-flex",
               justifyContent: "center",
               gap: 28,
               position: "relative",
+              padding: "6px 8px",
             }}
           >
+            {highlightButtonsOpacity > 0 && (
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  border: "2.5px solid #F59E0B",
+                  backgroundColor: "rgba(245, 158, 11, 0.14)",
+                  borderRadius: 6,
+                  opacity: highlightButtonsOpacity,
+                  pointerEvents: "none",
+                }}
+              />
+            )}
             {/* [ Yes ] Button + Ghost Echoes */}
             <div style={{ position: "relative" }}>
               {/* Ghost-echo clicks */}

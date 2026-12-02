@@ -121,18 +121,30 @@ const CorkboardSurface: React.FC<{
           height: boardHeight,
           transformOrigin: "0 0",
           transform: worldTransform,
-          background:
-            "radial-gradient(circle at 50% 45%, #221E1A 0%, #1B1815 48%, #161412 100%)",
         }}
       >
-        {/* Procedural Dark Cork Grain & Pin-Hole / Drafting Grid Texture */}
-        <svg
-          width={boardWidth}
-          height={boardHeight}
-          viewBox={`0 0 ${boardWidth} ${boardHeight}`}
+        {/* Oversized Full-Bleed Corkboard Plane (prevents edge cutoff at any pan/zoom) */}
+        <div
           style={{
             position: "absolute",
-            inset: 0,
+            left: -2500,
+            top: -2000,
+            width: 10000,
+            height: 8000,
+            background:
+              "radial-gradient(circle at 50% 45%, #221E1A 0%, #1B1815 48%, #161412 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        {/* Procedural Dark Cork Grain & Pin-Hole / Drafting Grid Texture */}
+        <svg
+          width={10000}
+          height={8000}
+          viewBox="0 0 10000 8000"
+          style={{
+            position: "absolute",
+            left: -2500,
+            top: -2000,
             pointerEvents: "none",
           }}
         >
@@ -181,15 +193,15 @@ const CorkboardSurface: React.FC<{
 
           {/* Cork fractal grain */}
           <rect
-            width={boardWidth}
-            height={boardHeight}
+            width={10000}
+            height={8000}
             filter={`url(#${corkFilterId})`}
             opacity={0.75}
           />
           {/* Subtle grid + pinhole texture */}
           <rect
-            width={boardWidth}
-            height={boardHeight}
+            width={10000}
+            height={8000}
             fill={`url(#${pinPatternId})`}
           />
         </svg>

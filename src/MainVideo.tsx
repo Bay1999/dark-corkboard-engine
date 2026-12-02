@@ -1,6 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { BATCH1_DURATION, Batch1 } from "./scenes/Batch1";
+import { BATCH2_DURATION, Batch2 } from "./scenes/Batch2";
+import { BATCH3_DURATION, Batch3 } from "./scenes/Batch3";
 
 export const MAIN_VIDEO_DURATION = 18960;
 
@@ -13,8 +15,24 @@ export const MainVideo: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#141210" }}>
       <Audio src={staticFile("audio/voiceover.mp3")} startFrom={0} />
 
-      <Sequence durationInFrames={BATCH1_DURATION} name="Batch1">
+      <Sequence durationInFrames={BATCH1_DURATION + 45} name="Batch1">
         <Batch1 />
+      </Sequence>
+
+      <Sequence
+        from={BATCH1_DURATION}
+        durationInFrames={BATCH2_DURATION + 40}
+        name="Batch2"
+      >
+        <Batch2 />
+      </Sequence>
+
+      <Sequence
+        from={BATCH1_DURATION + BATCH2_DURATION}
+        durationInFrames={BATCH3_DURATION}
+        name="Batch3"
+      >
+        <Batch3 />
       </Sequence>
     </AbsoluteFill>
   );
