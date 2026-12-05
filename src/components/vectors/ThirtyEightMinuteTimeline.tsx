@@ -7,6 +7,12 @@ export interface ThirtyEightMinuteTimelineProps {
   mode?: "teaser" | "progressive" | "full";
   /** Optional explicit cap in minutes (0 = 08:05, 40 = 08:45). Overrides animation ceiling when provided. */
   revealUpToMinute?: number;
+  /** Local frame when the timeline progress animation begins. Default: 10 */
+  animateStartFrame?: number;
+  /** Duration in frames for the timeline progress animation. Default: 55 (teaser) or 95 (progressive/full) */
+  animateDuration?: number;
+  /** Local frame when the 38 MINUTES? bracket appears in teaser mode. Default: 55 */
+  teaserBracketFrame?: number;
   /** Component width in px. Default: 940 */
   width?: number;
 }
@@ -18,15 +24,16 @@ interface TimelineNode {
   sub: string;
   accent: string;
   above: boolean;
+  calloutX: number;
 }
 
 const NODES: TimelineNode[] = [
-  { minute: 0, time: "08:05", label: "DRILL", sub: "PACOM Call", accent: "#94A3B8", above: true },
-  { minute: 2, time: "08:07", label: "FALSE ALERT", sub: "1.4M+ Sent", accent: "#E11D48", above: false },
-  { minute: 5, time: "08:10", label: "PACOM CONFIRMS FALSE", sub: "+3 Min", accent: "#F59E0B", above: true },
-  { minute: 8, time: "08:13", label: "SWITCH OFF", sub: "No Retract", accent: "#F59E0B", above: false },
-  { minute: 15, time: "08:20", label: "SOCIAL POST", sub: "+13 Min", accent: "#38BDF8", above: true },
-  { minute: 40, time: "08:45", label: "WEA RETRACTION", sub: "+38 Min", accent: "#10B981", above: false },
+  { minute: 0, time: "08:05", label: "DRILL", sub: "PACOM Call", accent: "#94A3B8", above: true, calloutX: 86 },
+  { minute: 2, time: "08:07", label: "FALSE ALERT", sub: "1.4M+ Sent", accent: "#E11D48", above: false, calloutX: 86 },
+  { minute: 5, time: "08:10", label: "PACOM CONFIRMS FALSE", sub: "+3 Min", accent: "#F59E0B", above: true, calloutX: 250 },
+  { minute: 8, time: "08:13", label: "SWITCH OFF", sub: "No Retract", accent: "#F59E0B", above: false, calloutX: 250 },
+  { minute: 15, time: "08:20", label: "SOCIAL POST", sub: "+13 Min", accent: "#38BDF8", above: true, calloutX: 414 },
+  { minute: 40, time: "08:45", label: "WEA RETRACTION", sub: "+38 Min", accent: "#10B981", above: false, calloutX: 834 },
 ];
 
 /**
@@ -35,6 +42,9 @@ const NODES: TimelineNode[] = [
 export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps> = ({
   mode = "full",
   revealUpToMinute,
+  animateStartFrame = 10,
+  animateDuration,
+  teaserBracketFrame = 55,
   width = 940,
 }) => {
   const frame = useCurrentFrame();
@@ -50,9 +60,10 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
       ? 5
       : 40;
 
+  const duration = animateDuration ?? (mode === "teaser" ? 55 : 95);
   const currentMinute = interpolate(
     frame,
-    [10, mode === "teaser" ? 65 : 105],
+    [animateStartFrame, animateStartFrame + Math.max(1, duration)],
     [0, targetCeiling],
     {
       extrapolateLeft: "clamp",
@@ -71,7 +82,7 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
 
   const teaserBracketOpacity =
     mode === "teaser"
-      ? interpolate(frame, [55, 78], [0, 1], {
+      ? interpolate(frame, [teaserBracketFrame, teaserBracketFrame + 23], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
@@ -177,22 +188,22 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
               strokeDasharray="6 6"
             />
             <path
-              d={`M ${falseStartX} 166 L ${falseStartX} 152 L ${axisEndX} 152 L ${axisEndX} 166`}
+              d={`M ${falseStartX} 162 L ${falseStartX} 146 L ${axisEndX} 146 L ${axisEndX} 162`}
               fill="none"
               stroke="#FB7185"
               strokeWidth={2}
             />
             <rect
-              x={(falseStartX + axisEndX) / 2 - 92}
-              y={132}
+              x={558}
+              y={130}
               width={184}
               height={32}
               rx={5}
               fill="#E11D48"
             />
             <text
-              x={(falseStartX + axisEndX) / 2}
-              y={153}
+              x={650}
+              y={151}
               textAnchor="middle"
               fill="#FFFFFF"
               fontSize={16}
@@ -242,23 +253,24 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
         {/* Active Playhead Indicator */}
         <circle cx={activeX} cy={193} r={6} fill="#F8FAFC" />
 
-        {/* Exact Event Nodes */}
+        {/* Exact Event Nodes (non-overlapping elbow callouts) */}
         {NODES.map((node) => {
           const nx = xScale(node.minute);
           const reached = currentMinute >= node.minute - 0.1;
           const nodeOpacity = reached ? 1 : 0.22;
-          const stemY = node.above ? 132 : 254;
-          const cardY = node.above ? 76 : 262;
+          const elbowY = node.above ? 166 : 220;
+          const stemY = node.above ? 116 : 262;
+          const cardY = node.above ? 64 : 262;
+          const cx = node.calloutX;
 
           return (
             <g key={node.time} opacity={nodeOpacity}>
-              <line
-                x1={nx}
-                y1={193}
-                x2={nx}
-                y2={stemY}
+              <polyline
+                points={`${nx},193 ${nx},${elbowY} ${cx},${elbowY} ${cx},${stemY}`}
+                fill="none"
                 stroke={node.accent}
                 strokeWidth={2}
+                strokeLinejoin="round"
               />
               <circle
                 cx={nx}
@@ -272,7 +284,7 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
               {/* Event Card Callout */}
               <g>
                 <rect
-                  x={Math.min(Math.max(nx - 72, 14), 762)}
+                  x={cx - 72}
                   y={cardY}
                   width={144}
                   height={52}
@@ -282,7 +294,7 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
                   strokeWidth={1.6}
                 />
                 <text
-                  x={Math.min(Math.max(nx, 86), 834)}
+                  x={cx}
                   y={cardY + 18}
                   textAnchor="middle"
                   fill={node.accent}
@@ -293,7 +305,7 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
                   {node.time}
                 </text>
                 <text
-                  x={Math.min(Math.max(nx, 86), 834)}
+                  x={cx}
                   y={cardY + 34}
                   textAnchor="middle"
                   fill="#F8FAFC"
@@ -304,7 +316,7 @@ export const ThirtyEightMinuteTimeline: React.FC<ThirtyEightMinuteTimelineProps>
                   {node.label}
                 </text>
                 <text
-                  x={Math.min(Math.max(nx, 86), 834)}
+                  x={cx}
                   y={cardY + 46}
                   textAnchor="middle"
                   fill="#94A3B8"

@@ -42,8 +42,8 @@ const ZONA2_UI_01_MINI_EXIT = { x: 4000, y: 880, rawWidth: 820, scale: 0.53 };
 // ==================== NON-OVERLAPPING BOARD LAYOUT (MIN 140PX GAP) ====================
 const PHOTO_03_CARD = { x: 4600, y: 840, width: 380, height: 410, rotation: -1.8 };
 const PHOTO_05_CARD = { x: 5130, y: 840, width: 380, height: 410, rotation: 2.0 };
-const DOC_01_LAYOUT = { x: 5670, y: 960, rawWidth: 720, scale: 0.72 }; // 518x350
-const PHOTO_06_CARD = { x: 6340, y: 980, width: 380, height: 410, rotation: 1.6 };
+const DOC_01_LAYOUT = { x: 5670, y: 880, rawWidth: 720, scale: 1.18 }; // 850x575
+const PHOTO_06_CARD = { x: 6680, y: 980, width: 380, height: 410, rotation: 1.6 };
 const VEC_03_LAYOUT = { x: 4600, y: 1520, rawWidth: 920, scale: 1.12 }; // 1030x560
 const UI_01_Z4_LAYOUT = { x: 4140, y: 2240, rawWidth: 820, scale: 1.08 }; // 886x638
 
@@ -59,18 +59,18 @@ const CAMERA_FRAMES = [
 ];
 
 const CAMERA_X_VALUES = [
-  3620, 4790, 4790, 5160, 5160, 5929, 5929, 5929, 5929, 6530, 6530, 5115, 5115,
+  3620, 4790, 4790, 5160, 5160, 6095, 6095, 6095, 6095, 6870, 6870, 5115, 5115,
   4860, 4583, 4583, 4583, 4583, 4763, 4763, 4680,
 ];
 
 const CAMERA_Y_VALUES = [
-  1050, 1020, 1020, 1100, 1100, 1110, 1110, 1135, 1135, 1185, 1185, 1800, 1800,
+  1050, 1020, 1020, 1100, 1100, 1140, 1140, 1165, 1165, 1185, 1185, 1800, 1800,
   2180, 2560, 2560, 2560, 2560, 2560, 2560, 2560,
 ];
 
 const CAMERA_ZOOM_VALUES = [
-  1.05, 1.02, 1.02, 1.04, 1.04, 1.08, 1.08, 1.18, 1.18, 1.04, 1.04, 0.94, 0.94,
-  0.88, 1.04, 1.04, 1.12, 1.12, 1.04, 1.04, 1.12,
+  1.05, 1.58, 1.58, 1.48, 1.48, 1.24, 1.24, 1.32, 1.32, 1.85, 1.85, 1.34, 1.34,
+  0.88, 1.24, 1.24, 1.24, 1.24, 1.14, 1.14, 1.12,
 ];
 
 const CAMERA_ROTATE_VALUES = [
@@ -530,7 +530,7 @@ export const Batch2: React.FC = () => {
         {/* S15: Non-pinned FRACTURE #1 tag above DOC_01 */}
         <BoardMount
           x={5670}
-          y={895}
+          y={815}
           rawWidth={220}
           scale={1}
           rotation={-1.2}

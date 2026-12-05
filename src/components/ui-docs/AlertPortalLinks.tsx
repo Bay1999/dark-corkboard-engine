@@ -318,7 +318,7 @@ export const AlertPortalLinks: React.FC<AlertPortalLinksProps> = ({
                     >
                       <span
                         style={{
-                          color: isLive && liveRowClicked ? "#9F1239" : "#0000EE",
+                          color: isLive && liveRowClicked ? "#9F1239" : "#111827",
                           textDecoration: "underline",
                         }}
                       >
@@ -367,8 +367,8 @@ export const AlertPortalLinks: React.FC<AlertPortalLinksProps> = ({
                 position: "absolute",
                 left: -4,
                 right: -4,
-                top: 155,
-                height: 68,
+                top: 141,
+                height: 64,
                 border: "2.5px solid #E11D48",
                 backgroundColor: "rgba(225, 29, 72, 0.06)",
                 opacity: pairHighlightProgress,

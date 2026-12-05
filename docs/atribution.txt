@@ -8,3 +8,15 @@ low_boom: explosion_documentary_Veiler.wav by Logicogonist -- https://freesound.
 ui_popup_dialog: System Sound - Interval - m3 by bnlc -- https://freesound.org/s/789312/ -- License: Creative Commons 0
 phone_muted_buzz: cell phone vibrate glass_loopable.wav by mobaudio -- https://freesound.org/s/384487/ -- License: Creative Commons 0
 clock_tick_loop: Kitchen Wall Clock Ticking 2 by giddster -- https://freesound.org/s/434841/ -- License: Creative Commons 0
+
+
+PHOTO_1: https://commons.wikimedia.org/wiki/File:Diamond_Head_Hawaii_-_panoramio.jpg
+PHOTO_2: https://commons.wikimedia.org/wiki/File:Hawaii_Attack_Warning_Siren_(26980497709).jpg
+PHOTO_3: https://commons.wikimedia.org/wiki/File:FEMA_-_13745_-_Photograph_by_Mark_Wolfe_taken_on_07-09-2005_in_Georgia.jpg
+PHOTO_4: https://unsplash.com/photos/a-tall-metal-tower-j8B2SuM4UlE
+PHOTO_5: https://commons.wikimedia.org/wiki/File:Cisco_IP_Phone_7945_P1110470.jpg
+PHOTO_6: https://unsplash.com/photos/black-vehicle-control-panel-REZp_5-2wzA
+PHOTO_7: https://www.pexels.com/photo/urban-street-drain-grate-with-lone-petal-37089625/
+PHOTO_8: https://www.pexels.com/photo/urban-street-drain-grate-with-lone-petal-37089625/
+PHOTO_9: https://www.pexels.com/photo/man-in-black-suit-wearing-eyeglasses-being-interviewed-by-media-6950226/
+PHOTO_10: https://www.dvidshub.net/image/915345/fleet-weather-center-san-diego

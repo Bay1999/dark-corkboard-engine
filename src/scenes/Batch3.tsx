@@ -35,23 +35,23 @@ export const BATCH3_DURATION = 3862;
 // ==================== NON-OVERLAPPING BOARD LAYOUT (MIN 140PX GAP) ====================
 // S20: Exact Batch 2 Exit position for UI_01
 const UI_01_LAYOUT = { x: 4140, y: 2240, rawWidth: 820, scale: 1.08 }; // 886x638
-const UI_02_LAYOUT = { x: 5180, y: 2390, rawWidth: 560, scale: 0.88 }; // 493x275
+const UI_02_LAYOUT = { x: 5180, y: 2350, rawWidth: 560, scale: 1.22 }; // 683x382
 
-// S23: Phone + Archipelago Map
-const UI_03_LAYOUT = { x: 4320, y: 3200, rawWidth: 410, scale: 1.08 }; // 443x700
-const VEC_04_MAP_LAYOUT = { x: 4910, y: 3260, rawWidth: 920, scale: 1.06 }; // 975x572
+// S23: Phone + Archipelago Map (shifted +280px east so never behind S26 Stickman at opacity 1)
+const UI_03_LAYOUT = { x: 4600, y: 3200, rawWidth: 410, scale: 1.08 }; // 443x700
+const VEC_04_MAP_LAYOUT = { x: 5190, y: 3260, rawWidth: 920, scale: 1.06 }; // 975x572
 
 // S24: Lower Evidence Strip + Countdown Focus
-const PHOTO_07_CARD = { x: 4240, y: 4120, width: 380, height: 410, rotation: -1.8 };
-const PHOTO_08_CARD = { x: 4780, y: 4160, width: 380, height: 410, rotation: 2.1 };
-const VEC_04_COUNTDOWN_LAYOUT = { x: 5310, y: 4100, rawWidth: 920, scale: 0.56 }; // 515x302
+const PHOTO_07_CARD = { x: 4520, y: 4120, width: 380, height: 410, rotation: -1.8 };
+const PHOTO_08_CARD = { x: 5060, y: 4160, width: 380, height: 410, rotation: 2.1 };
+const VEC_04_COUNTDOWN_LAYOUT = { x: 5590, y: 4100, rawWidth: 920, scale: 0.56 }; // 515x302
 
 // S25: Diamond Head Verification (clear below S26 viewport bottom Y=3399)
 const PHOTO_03_CARD = { x: 3240, y: 3520, width: 380, height: 410, rotation: -1.6 };
 const PHOTO_05_CARD = { x: 3780, y: 3480, width: 380, height: 410, rotation: 2.0 };
 
 // S26: Zona 5 Entrance Timeline (centered dead-on at Exit Camera 3580, 2880)
-const VEC_06_LAYOUT = { x: 3082, y: 2674, rawWidth: 940, scale: 1.06 }; // 996x412
+const VEC_06_LAYOUT = { x: 2931, y: 2595, rawWidth: 940, scale: 1.38 }; // 1297x569
 
 // Exact rotated pin-head world coordinates strictly for Polaroid photo cards
 const PIN_PHOTO_07 = getEvidenceCardPinAnchor(PHOTO_07_CARD);
@@ -66,18 +66,18 @@ const CAMERA_FRAMES = [
 ];
 
 const CAMERA_X_VALUES = [
-  4680, 4680, 5280, 5280, 5660, 5660, 5420, 5420, 5102, 5102, 4980, 4980, 3700,
+  4680, 4680, 5521, 5521, 5770, 5770, 5521, 5521, 5382, 5382, 5312, 5312, 3700,
   3700, 3580, 3580,
 ];
 
 const CAMERA_Y_VALUES = [
-  2560, 2560, 2560, 2560, 2560, 2560, 2680, 2680, 3550, 3550, 4330, 4330, 3740,
+  2560, 2560, 2541, 2541, 2541, 2541, 2645, 2645, 3550, 3550, 4335, 4335, 3740,
   3740, 2880, 2880,
 ];
 
 const CAMERA_ZOOM_VALUES = [
-  1.12, 1.12, 1.08, 1.08, 1.06, 1.06, 1.02, 1.02, 0.96, 0.96, 0.96, 0.96, 1.04,
-  1.04, 1.04, 1.04,
+  1.12, 1.2, 1.56, 1.56, 1.22, 1.22, 1.32, 1.32, 0.96, 0.96, 0.96, 0.96, 1.28,
+  1.28, 1.04, 1.04,
 ];
 
 const CAMERA_ROTATE_VALUES = [
@@ -348,12 +348,6 @@ export const Batch3: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Fade out earlier Zona 4 UI/Map clusters cleanly once camera moves into S25/S26
-  const zona4ClusterOpacity = interpolate(frame, [2840, 2900], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   // S20 subtle amber highlight around [Yes] & [No]
   const yesNoGlow =
     frame >= 440 && frame <= 540
@@ -378,26 +372,23 @@ export const Batch3: React.FC = () => {
       >
         {/* ==================== S20-S22: ZONA 4 CLICK & POPUP ==================== */}
         {/* S20: UI_01 already mounted at local 0 matching Batch 2 Exit */}
-        {zona4ClusterOpacity > 0 && (
-          <Sequence layout="none">
-            <BoardMount
-              {...UI_01_LAYOUT}
-              rotation={-0.5}
-              appearFrame={0}
-              entrance="none"
-              opacity={zona4ClusterOpacity}
-              zIndex={6}
-            >
-              <AlertPortalLinks
-                showCursor={true}
-                clickFrame={126}
-                highlightPairFrame={-20}
-                scanWallFrame={99999}
-                width={UI_01_LAYOUT.rawWidth}
-              />
-            </BoardMount>
-          </Sequence>
-        )}
+        <Sequence layout="none">
+          <BoardMount
+            {...UI_01_LAYOUT}
+            rotation={-0.5}
+            appearFrame={0}
+            entrance="none"
+            zIndex={6}
+          >
+            <AlertPortalLinks
+              showCursor={true}
+              clickFrame={126}
+              highlightPairFrame={-20}
+              scanWallFrame={99999}
+              width={UI_01_LAYOUT.rawWidth}
+            />
+          </BoardMount>
+        </Sequence>
 
         {/* S19 carryover badges (fade cleanly before UI_02 enters) */}
         {s19BadgesOpacity > 0 && (
@@ -421,32 +412,29 @@ export const Batch3: React.FC = () => {
         )}
 
         {/* S20-S22: UI_02 GenericConfirmPopup cleanly to the right of UI_01 (>= 150px gap) */}
-        {zona4ClusterOpacity > 0 && (
-          <Sequence from={215} layout="none">
-            <BoardMount
-              {...UI_02_LAYOUT}
-              rotation={0.8}
-              appearFrame={0}
-              entrance="none"
-              opacity={zona4ClusterOpacity}
-              zIndex={9}
-            >
-              <GenericConfirmPopup
-                appearFrame={15}
-                ghostClicksStartFrame={600}
-                finalClickFrame={1387}
-                showDrillCounter={frame >= 860}
-                showSentStamp={frame >= 1602}
-                highlightButtonsOpacity={yesNoGlow}
-                width={UI_02_LAYOUT.rawWidth}
-              />
-            </BoardMount>
-          </Sequence>
-        )}
+        <Sequence from={215} layout="none">
+          <BoardMount
+            {...UI_02_LAYOUT}
+            rotation={0.8}
+            appearFrame={0}
+            entrance="none"
+            zIndex={9}
+          >
+            <GenericConfirmPopup
+              appearFrame={15}
+              ghostClicksStartFrame={600}
+              finalClickFrame={1387}
+              showDrillCounter={frame >= 860}
+              showSentStamp={frame >= 1602}
+              highlightButtonsOpacity={yesNoGlow}
+              width={UI_02_LAYOUT.rawWidth}
+            />
+          </BoardMount>
+        </Sequence>
 
         {/* S21: SRT-Synced Callouts >= 120px right of UI_02 */}
         <BoardMount
-          x={5800}
+          x={5980}
           y={2440}
           rawWidth={380}
           scale={1}
@@ -503,44 +491,40 @@ export const Batch3: React.FC = () => {
         </BoardMount>
 
         {/* ==================== S23: PHONE + HAWAII ARCHIPELAGO MAP ==================== */}
-        {zona4ClusterOpacity > 0 && (
-          <Sequence from={1795} layout="none">
-            <BoardMount
-              {...UI_03_LAYOUT}
-              rotation={-1.2}
-              appearFrame={0}
-              entrance="slide-in"
-              opacity={zona4ClusterOpacity}
-              zIndex={8}
-            >
-              <PhoneWeaAlert
-                mode="missile"
-                highlightLinesStartFrame={227}
-                showSilentOverrideBadge={true}
-                width={UI_03_LAYOUT.rawWidth}
-              />
-            </BoardMount>
+        <Sequence from={1795} layout="none">
+          <BoardMount
+            {...UI_03_LAYOUT}
+            rotation={-1.2}
+            appearFrame={0}
+            entrance="slide-in"
+            zIndex={8}
+          >
+            <PhoneWeaAlert
+              mode="missile"
+              highlightLinesStartFrame={227}
+              showSilentOverrideBadge={true}
+              width={UI_03_LAYOUT.rawWidth}
+            />
+          </BoardMount>
 
-            <BoardMount
-              {...VEC_04_MAP_LAYOUT}
-              rotation={0.6}
-              appearFrame={0}
-              entrance="pin-drop"
-              opacity={zona4ClusterOpacity}
-              zIndex={7}
-            >
-              <HawaiiIslandsRipple
-                mode="full-map"
-                rippleStartFrame={65}
-                width={VEC_04_MAP_LAYOUT.rawWidth}
-              />
-            </BoardMount>
-          </Sequence>
-        )}
+          <BoardMount
+            {...VEC_04_MAP_LAYOUT}
+            rotation={0.6}
+            appearFrame={0}
+            entrance="pin-drop"
+            zIndex={7}
+          >
+            <HawaiiIslandsRipple
+              mode="full-map"
+              rippleStartFrame={65}
+              width={VEC_04_MAP_LAYOUT.rawWidth}
+            />
+          </BoardMount>
+        </Sequence>
 
         {/* S23: SRT-Synced Island Highlight Strip below VEC_04 */}
         <BoardMount
-          x={4910}
+          x={5190}
           y={3855}
           rawWidth={975}
           scale={1}
@@ -643,6 +627,9 @@ export const Batch3: React.FC = () => {
           >
             <ThirtyEightMinuteTimeline
               mode="teaser"
+              animateStartFrame={18}
+              animateDuration={120}
+              teaserBracketFrame={200}
               width={VEC_06_LAYOUT.rawWidth}
             />
           </BoardMount>

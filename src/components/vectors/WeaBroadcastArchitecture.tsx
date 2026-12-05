@@ -427,9 +427,9 @@ export const WeaBroadcastArchitecture: React.FC<WeaBroadcastArchitectureProps> =
 
           {/* Simultaneous Broadcast Footer Pill */}
           <rect
-            x={526}
+            x={468}
             y={456}
-            width={326}
+            width={442}
             height={28}
             rx={5}
             fill={phonesLit > 0.2 ? "#E11D48" : "#1E293B"}
@@ -439,10 +439,10 @@ export const WeaBroadcastArchitecture: React.FC<WeaBroadcastArchitectureProps> =
             y={474}
             textAnchor="middle"
             fill="#FFFFFF"
-            fontSize={12.5}
+            fontSize={11.5}
             fontWeight={800}
             fontFamily="monospace"
-            letterSpacing={1.1}
+            letterSpacing={0.9}
           >
             SIMULTANEOUS BROADCAST · SILENT OVERRIDE
           </text>
